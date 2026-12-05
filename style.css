@@ -1450,6 +1450,7 @@ code{
 }
 .featured-fig svg, .featured-fig img{ display: block; width: 100%; height: auto; }
 .featured-fig img{ border-radius: var(--r-md); }
+.featured-fig .dg{ aspect-ratio: 900 / 420; overflow: hidden; }
 .featured-body{ padding: 44px 40px; display: flex; flex-direction: column; justify-content: center; }
 .featured-body .eyebrow{ margin-bottom: 14px; }
 .featured-body h2{ font-size: clamp(26px, 3vw, 36px); font-weight: 500; line-height: 1.12; margin-bottom: 14px; }

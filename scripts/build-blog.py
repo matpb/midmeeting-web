@@ -419,6 +419,9 @@ def build_post_page(post, posts_by_slug):
 
 def build_featured(post):
     svg = extract_first_post_fig_svg(post["_body"])
+    # The card is narrower than the 900 px the diagrams are drawn at, so it needs a viewBox to scale.
+    if svg and "viewBox" not in svg.split(">", 1)[0]:
+        svg = svg.replace("<svg ", '<svg viewBox="0 0 900 420" ', 1)
     fig_html = ""
     if svg:
         fig_html = f"""    <div class="featured-fig" aria-hidden="true">
