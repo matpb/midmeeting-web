@@ -70,6 +70,17 @@ try{
     <p>If you turn the copilot on, the transcript text you send it goes to whichever provider you chose in settings: Anthropic, OpenAI, Gemini, xAI, a custom OpenAI-compatible endpoint, or an agent CLI on your own machine. Pick a local model or a local agent and nothing leaves your machine at all. Your API key is stored in your operating system's keyring, never in a settings file and never logged.</p>
     <p>If you turn on MCP access, which is off by default, and connect an AI client such as Claude Code, Codex or Cursor, that client can search and read the meetings on your computer, every typed note included. What it reads goes to the AI service that client uses, under that service's terms. MidMeeting itself sends nothing: the client starts a small helper on your computer and reads through it. Turn the switch off and the client reads nothing.</p>
 
+    <h3 id="voiceprints">Voices and voiceprints</h3>
+    <p>"Tell voices apart" is off by default. When you turn it on, MidMeeting separates the voices on a call, on your computer, and labels them Speaker 1, Speaker 2.</p>
+    <p>When you name a voice and choose to keep it, MidMeeting stores a voiceprint for that person: a short list of numbers that describes how the voice sounds, used to recognise it in your next meetings. A voiceprint is biometric information.</p>
+    <p>Voiceprints are stored only on your computer, in a file encrypted with a key kept in your operating system's keyring. MidMeeting never sends them to us or to any cloud service, never syncs them and never writes them to logs. Its maker cannot read them, and the AI tools you connect never receive them.</p>
+    <p>No voiceprint is created until you accept a notice the first time you name a voice. You can name someone for one meeting only. In the People tab you can forget one person or everyone at any time, which deletes their voiceprints.</p>
+    <p>If you use your own transcription server instead of the built-in engine, the audio is analysed on that server, which you chose and control, and the voiceprints it computes come back to be stored on your computer.</p>
+
+    <h3 id="responsibility">Your responsibility</h3>
+    <p>You decide whose voice is kept. Laws on recording conversations and on biometric information differ from place to place. Some, such as Quebec's, require a person's express consent before their voice is used to recognise them, and can require an organisation to declare a biometric database to its regulator.</p>
+    <p>By keeping a voiceprint you confirm that you are allowed to record the meeting, and that the person you name knows about it and agrees. If you use MidMeeting for an organisation, that organisation is responsible for its own obligations. Nothing on this page is legal advice.</p>
+
     <h3>This website</h3>
     <p>This site sets no cookies, loads nothing external and collects nothing. No analytics, no trackers, no fonts or scripts from anywhere but this domain.</p>
   </div>
