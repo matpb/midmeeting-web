@@ -96,6 +96,7 @@ try{
 
 <section class="hero">
   <div class="wrap">
+    <a class="pill vx-new" href="#voices"><span class="vx-new-v">New in 2.1</span> Tell voices apart</a>
     <p class="eyebrow">A meeting recorder for Windows, Mac and Linux</p>
     <h1>Your team of specialists, in every meeting.</h1>
     <p class="lead">MidMeeting types your meeting out live on your own computer, and AI advisors you build leave you cards only you can see.</p>
@@ -128,6 +129,170 @@ try{
       </video>
     </div>
     <div class="film film-portrait"><video controls playsinline preload="none" poster="images/film-portrait-poster.f22b6ff9.png"><source src="images/film-portrait.91c72862.mp4" type="video/mp4"></video></div>
+  </div>
+</section>
+
+<section class="sec vx" id="voices" aria-labelledby="voices-h">
+  <div class="wrap">
+    <div class="vx-head">
+      <p class="eyebrow">New in 2.1</p>
+      <h2 id="voices-h">Every voice gets its own lines.</h2>
+      <p class="sec-lead">Until now, every line said You or Them. Turn on "Tell voices apart" and each voice on the call gets its own lines while the meeting runs: Speaker 1, Speaker 2. Click one and type a name. Next meeting, MidMeeting recognises that person.</p>
+    </div>
+
+    <figure class="vx-fig">
+      <div class="mock vx-mock">
+        <div class="mock-titlebar" aria-hidden="true">
+          <div class="mock-dots"><i></i><i></i><i></i></div>
+          <span class="mock-word">MidMeeting</span>
+          <span class="mock-meeting-name">Vendor migration, weekly</span>
+          <span class="mock-rec"><i class="mock-rec-dot"></i>14:31</span>
+        </div>
+        <div class="vx-app">
+          <div class="vx-side">
+            <p class="vx-side-h"><span class="vx-side-t">In this meeting</span> <span class="vx-side-n">3 voices on the call</span></p>
+            <ul class="vx-cast">
+              <li class="vx-chip is-you"><i class="vx-you-mark" aria-hidden="true"></i>You <span class="vx-chip-n">6 lines</span></li>
+              <li class="vx-chip is-named"><i class="vx-mk s1" aria-hidden="true"></i>Maya <span class="vx-chip-n">9 lines</span></li>
+              <li class="vx-chip is-guess"><i class="vx-mk s2" aria-hidden="true"></i>Ryan? <span class="vx-chip-n">5 lines</span></li>
+              <li class="vx-chip is-new"><i class="vx-mk s3" aria-hidden="true"></i>Speaker 3 <span class="vx-chip-n">4 lines</span></li>
+            </ul>
+          </div>
+          <ol class="vx-tx">
+            <li class="vx-run">
+              <span class="vx-at">14:02</span>
+              <span class="vx-who"><span class="vx-was" aria-hidden="true">Them</span><span class="vx-is is-named">Maya</span></span>
+              <span class="vx-bead s1" aria-hidden="true"></span>
+              <p class="vx-said">Friday works for the first tier. The second tier depends on when their export lands.</p>
+            </li>
+            <li class="vx-run is-you">
+              <span class="vx-at">14:09</span>
+              <span class="vx-who"><span class="vx-is is-you">You</span></span>
+              <p class="vx-said">Who owns the export if their date slips?</p>
+            </li>
+            <li class="vx-run">
+              <span class="vx-at">14:15</span>
+              <span class="vx-who"><span class="vx-was" aria-hidden="true">Them</span><span class="vx-is is-guess">Ryan?</span></span>
+              <span class="vx-bead s2" aria-hidden="true"></span>
+              <p class="vx-said">I can take it. I need read access to the staging bucket by Wednesday, though.</p>
+            </li>
+            <li class="vx-run">
+              <span class="vx-at">14:21</span>
+              <span class="vx-who"><span class="vx-was" aria-hidden="true">Them</span><span class="vx-is is-new is-open">Speaker 3</span></span>
+              <span class="vx-bead s3" aria-hidden="true"></span>
+              <p class="vx-said">Then we write it down as Ryan's, with Wednesday for the access.</p>
+            </li>
+            <li class="vx-run">
+              <span class="vx-at">14:26</span>
+              <span class="vx-who"><span class="vx-was" aria-hidden="true">Them</span><span class="vx-is is-named">Maya</span></span>
+              <span class="vx-bead s1" aria-hidden="true"></span>
+              <p class="vx-said">And the rollback plan stays with us until somebody signs for it.</p>
+            </li>
+          </ol>
+          <div class="vx-dock" aria-hidden="true">
+            <div class="vx-dock-l">
+              <span class="vx-dock-h">Name this voice</span>
+              <span class="vx-dock-sub"><i class="vx-mk s3"></i>Speaker 3 · 4 lines</span>
+            </div>
+            <div class="vx-dock-c">
+              <span class="vx-input">Daniel<i class="vx-caret"></i></span>
+              <span class="vx-btn is-primary">Save name</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figcaption>Fourteen minutes into a call with three other people. Maya was recognised and confirmed, Ryan was recognised and waits for a click, and the third voice is being named now.</figcaption>
+    </figure>
+
+    <dl class="vx-key">
+      <div class="vx-key-i">
+        <dt><span class="vx-lab is-named"><i class="vx-mk s1" aria-hidden="true"></i>Maya</span></dt>
+        <dd>A name you gave or confirmed.</dd>
+      </div>
+      <div class="vx-key-i">
+        <dt><span class="vx-lab is-guess"><i class="vx-mk s2" aria-hidden="true"></i>Ryan?</span></dt>
+        <dd>Recognised from a voiceprint. The question mark stays until you confirm it.</dd>
+      </div>
+      <div class="vx-key-i">
+        <dt><span class="vx-lab is-new"><i class="vx-mk s3" aria-hidden="true"></i>Speaker 3</span></dt>
+        <dd>A voice it has not met. Click the label and type a name.</dd>
+      </div>
+    </dl>
+
+    <div class="vx-row">
+      <div class="vx-text">
+        <h3>Name a voice once.</h3>
+        <p>MidMeeting keeps a voiceprint for each person you name and puts the name on their lines in your next meetings. Names you give after a meeting count too.</p>
+        <p>If someone spoke alone for less than about 10&nbsp;seconds, there is not enough to recognise them by. The name holds for that meeting only, and MidMeeting tells you so.</p>
+        <p>The People tab lists everyone you named, how many voiceprints each has and when they were last recognised. Rename one, forget one, or forget everyone.</p>
+      </div>
+      <figure class="vx-fig vx-fig-people">
+        <div class="mock vx-people">
+          <p class="vx-tabs" aria-hidden="true"><span>Meeting</span><span>Meetings</span><span class="is-on">People</span><span>Settings</span></p>
+          <table class="vx-pt">
+            <thead>
+              <tr><th scope="col">Name</th><th scope="col">Voiceprints</th><th scope="col">Last recognised</th><td class="vx-pt-act"></td></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Maya Brennan</th>
+                <td><span class="vx-vp" aria-hidden="true"><i></i><i></i><i></i><i></i></span> 4</td>
+                <td>Today, 14:02</td>
+                <td class="vx-pt-act" aria-hidden="true"><span>Rename</span><span>Forget</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Ryan Castillo</th>
+                <td><span class="vx-vp" aria-hidden="true"><i></i><i></i></span> 2</td>
+                <td>Today, 14:15</td>
+                <td class="vx-pt-act" aria-hidden="true"><span>Rename</span><span>Forget</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Anne-Marie Vandenberghe-Lefebvre</th>
+                <td><span class="vx-vp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> 6</td>
+                <td>12 Nov</td>
+                <td class="vx-pt-act" aria-hidden="true"><span>Rename</span><span>Forget</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Joe Park</th>
+                <td><span class="vx-vp" aria-hidden="true"><i class="is-none"></i></span> None yet</td>
+                <td>Not yet</td>
+                <td class="vx-pt-act" aria-hidden="true"><span>Rename</span><span>Forget</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="vx-pt-foot" aria-hidden="true"><span class="vx-btn">Forget everyone…</span></p>
+        </div>
+        <figcaption>The People tab. Joe spoke for under 10&nbsp;seconds, so he has a name and no voiceprint yet.</figcaption>
+      </figure>
+    </div>
+
+    <div class="vx-row vx-row-privacy">
+      <div class="vx-text">
+        <h3>Off until you turn it on.</h3>
+        <p>"Tell voices apart" is off by default. Turning it on needs a one-time 208&nbsp;MB download. The first time you name someone, MidMeeting shows a notice, and no voiceprint is made until you accept it.</p>
+        <p>A voiceprint is biometric information, so it is kept like one.</p>
+      </div>
+      <div class="vx-where-wrap">
+        <table class="vx-where">
+          <caption>Where a voiceprint goes</caption>
+          <tbody>
+            <tr>
+              <th scope="row"><i class="vx-tick" aria-hidden="true"></i>Your computer</th>
+              <td><strong>Kept</strong>, in an encrypted file. The key is in your operating system's keyring.</td>
+            </tr>
+            <tr>
+              <th scope="row"><i class="vx-tick is-none" aria-hidden="true"></i>Us, or any cloud service</th>
+              <td><strong>Never sent.</strong></td>
+            </tr>
+            <tr>
+              <th scope="row"><i class="vx-tick is-none" aria-hidden="true"></i>The AI tools you connect</th>
+              <td><strong>Never given</strong> names or voiceprints.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="vx-more"><a href="privacy.html#voiceprints">How voiceprints are handled</a></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -340,8 +505,8 @@ try{
 <section class="sec" id="limits">
   <div class="wrap wrap-narrow">
     <h2>The things it does not do.</h2>
-    <p><strong>It puts names on people only when you ask.</strong> It always knows which lines are yours, because they came in through your microphone. Turn on "Tell voices apart" and it also separates the other voices; name one and MidMeeting recognises that person next time, from a voiceprint that is stored encrypted on your computer and never sent to us or to any cloud service. <a href="privacy.html#voiceprints">How voiceprints are handled</a>.</p>
     <p><strong>No bot joins your meeting.</strong> Nothing appears in the participant list. The audio is never sent to a transcription service.</p>
+    <p><strong>It puts names on people only when you ask.</strong> It always knows which lines are yours, because they came in through your microphone. Turn on "Tell voices apart" and it also separates the other voices; name one and MidMeeting recognises that person next time, from a voiceprint that is stored encrypted on your computer and never sent to us or to any cloud service. <a href="privacy.html#voiceprints">How voiceprints are handled</a>.</p>
     <p><strong>It is not a team product.</strong> One licence covers up to three of your own machines. There is no shared workspace and nothing syncs.</p>
   </div>
 </section>

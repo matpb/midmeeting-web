@@ -1561,3 +1561,459 @@ code{
   .copy-box{ padding-right: 20px; }
   .copy-btn{ position: static; margin-bottom: 12px; }
 }
+
+/* ---- 2.1: Tell voices apart (#voices). Append after style.css; site tokens only. ---- */
+
+.vx{
+  --vx-cast: 176px;          /* transcript margin: time column plus the voice label (app .ls) */
+  --vx-fill: #b8452e;        /* the app's --pu-fill: ink-0 on it is 4.9 to 1 */
+  --vx-mark-ink: var(--mock-them);
+  --vx-accent-ink: color-mix(in srgb, var(--accent) 78%, var(--ink-0));   /* plain accent is 3.97 to 1 on the light band */
+  background: var(--panel-bg);
+}
+
+/* ---- hero cue ---- */
+.vx-new{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  color: var(--ink-2);
+  transition: color var(--ease) 120ms, border-color var(--ease) 120ms;
+}
+.vx-new-v{ font-weight: 700; color: var(--ink-0); }
+.vx-new:hover{ color: var(--ink-0); border-color: var(--ink-3); }
+.vx-new:focus-visible{ border-radius: var(--r-pill); }
+
+/* ---- head ---- */
+.vx-head{ max-width: 760px; margin-bottom: 48px; }
+.vx-head .eyebrow{ margin-bottom: 16px; letter-spacing: 1px; color: var(--vx-accent-ink); }
+.vx h2{
+  font-size: clamp(32px, 5.2vw, 56px);
+  line-height: 1.05;
+  max-width: 15ch;
+  margin-bottom: 24px;
+  text-wrap: balance;
+}
+.vx h3{ font-size: 24px; margin-bottom: 12px; text-wrap: balance; }
+.vx-head .sec-lead{ font-size: 19px; color: var(--ink-1); text-wrap: pretty; }
+
+/* ---- figures ---- */
+.vx-fig{ margin: 0; }
+.vx-fig figcaption{
+  font-family: var(--f-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);          /* not ink-3: 3.4 to 1 on the light band */
+  margin-top: 16px;
+  max-width: 76ch;
+}
+
+/* ---- the app frame: transcript, cast, naming dock ---- */
+.vx-mock{ max-width: none; overflow: clip; container: vxm / inline-size; }   /* hidden would make it the view timeline's scroller */
+.vx-app{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 248px;
+  grid-template-areas: "tx side" "dock side";
+  column-gap: 40px;
+  row-gap: 24px;
+  padding: 28px;
+}
+
+.vx-side{ grid-area: side; align-self: start; padding-left: 24px; border-left: 1px solid var(--mock-hairline); }
+.vx-side-h{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0 0 12px;
+  font-family: var(--f-sans);
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--mock-ink-2);
+}
+.vx-side-t{ font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.vx-side-n{ font-family: var(--f-mono); }
+.vx-cast{ display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.vx-chip{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--mock-hairline-strong);
+  border-radius: var(--r-pill);
+  font-family: var(--f-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--mock-ink-0);
+  white-space: nowrap;
+}
+.vx-chip.is-you{ color: var(--mock-ink-1); }
+.vx-chip.is-guess{ font-weight: 500; color: var(--mock-ink-2); }
+.vx-chip.is-new{ font-weight: 500; color: var(--mock-ink-2); border-style: dashed; }
+.vx-chip-n{ font-family: var(--f-mono); font-size: 11px; font-weight: 400; color: var(--mock-ink-2); }
+.vx-you-mark{ display: block; width: 3px; height: 12px; border-radius: 2px; background: var(--mock-you); }
+
+/* Voice marks, the app's .pmark shapes: disc, square, triangle. */
+.vx-mk{ display: inline-grid; place-items: center; width: 14px; height: 14px; flex: 0 0 auto; }
+.vx-mk::before, .vx-bead::before{ content: ""; display: block; background: var(--vx-mark-ink); }
+.vx-mk.s1::before, .vx-bead.s1::before{ width: 10px; height: 10px; border-radius: 50%; }
+.vx-mk.s2::before, .vx-bead.s2::before{ width: 9px; height: 9px; border-radius: 1px; }
+.vx-mk.s3::before, .vx-bead.s3::before{ width: 13px; height: 13px; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* ---- transcript ---- */
+.vx-tx{
+  grid-area: tx;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  container: vxt / inline-size;
+}
+.vx-run{
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px calc(var(--vx-cast) - 48px) minmax(0, 1fr);
+  align-items: baseline;
+}
+.vx-run::before{
+  content: "";
+  position: absolute;
+  left: var(--vx-cast);
+  top: 7px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--mock-them);
+}
+.vx-run.is-you::before{ background: var(--mock-you); }
+.vx-at{ font-family: var(--f-mono); font-size: 12px; line-height: 16px; color: var(--mock-ink-2); font-variant-numeric: tabular-nums; }
+.vx-who{
+  display: inline-grid;
+  justify-self: end;
+  padding-right: 24px;
+  font-family: var(--f-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+.vx-was, .vx-is{ grid-area: 1 / 1; justify-self: end; }
+/* 2.0's label: only the first frame of the handover, hidden at rest. */
+.vx-was{
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mock-them);
+  opacity: 0;
+  visibility: hidden;
+}
+.vx-is{ color: var(--mock-ink-2); }
+.vx-is.is-named{ font-weight: 700; color: var(--mock-them); }
+.vx-is.is-you{ color: var(--mock-you); }
+.vx-is.is-open{
+  margin: -6px -10px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  color: var(--mock-ink-0);
+  background: color-mix(in srgb, var(--mock-ink-0) 6%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mock-ink-0) 40%, transparent);
+}
+.vx-said{
+  margin: 0;
+  min-width: 0;
+  padding-left: 21px;
+  font-family: var(--f-serif);
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--mock-ink-0);
+  text-wrap: pretty;
+}
+/* A 15 px hole cut in the rail, centred on its 3 px. */
+.vx-bead{
+  position: absolute;
+  left: calc(var(--vx-cast) - 6px);
+  top: 7px;
+  width: 15px;
+  height: 15px;
+  display: grid;
+  place-items: center;
+  background: var(--mock-bg);
+}
+
+.vx-dock{
+  grid-area: dock;
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  column-gap: 16px;
+  row-gap: 8px;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--mock-surface);
+  border: 1px solid var(--mock-hairline-strong);
+  border-radius: var(--r-md);
+  font-family: var(--f-sans);
+}
+.vx-dock-l{ display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.vx-dock-h{ font-size: 14px; font-weight: 700; line-height: 20px; color: var(--mock-ink-0); }
+.vx-dock-sub{ display: flex; align-items: center; gap: 4px; font-size: 12px; line-height: 16px; color: var(--mock-ink-2); white-space: nowrap; }
+.vx-dock-c{ display: flex; align-items: center; gap: 8px; min-width: 0; }
+.vx-input{
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--mock-accent);
+  border-radius: var(--r-sm);
+  background: var(--mock-bg-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mock-accent) 25%, transparent);
+  font-size: 14px;
+  color: var(--mock-ink-0);
+}
+.vx-caret{ display: block; width: 2px; height: 16px; margin-left: 1px; background: var(--mock-ink-0); }
+.vx-btn{
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--mock-hairline-strong);
+  border-radius: var(--r-pill);
+  font-family: var(--f-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mock-ink-0);
+  white-space: nowrap;
+}
+.vx-btn.is-primary{ background: var(--vx-fill); border-color: var(--vx-fill); }
+
+/* ---- the key: the three label states, set as they look ---- */
+.vx-key{
+  --vx-mark-ink: var(--them);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 32px;
+  margin: 48px 0 0;
+}
+.vx-key-i{ display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid var(--hairline-strong); }
+.vx-key dt{ margin: 0; }
+.vx-key dd{ margin: 0; font-size: 16px; line-height: 1.5; color: var(--ink-1); max-width: 34ch; }
+.vx-lab{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--f-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.vx-lab.is-named{ font-weight: 700; color: var(--them); }
+
+/* ---- two rows on the key's three tracks: text in the first, artefact in the second and third ---- */
+.vx-row{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 32px;   /* the key's column gap, so the artefact starts on the key's second track */
+  align-items: start;
+  margin-top: 96px;
+}
+.vx-row > .vx-text{ grid-column: 1; }
+.vx-row > :last-child{ grid-column: 2 / 4; }
+.vx-row-privacy{ margin-top: 64px; padding-top: 64px; }
+.vx-text p{ text-wrap: pretty; }
+
+/* People tab */
+.vx-people{ max-width: none; padding-bottom: 20px; box-shadow: none; container: vxp / inline-size; }   /* one floating image per section: the transcript */
+.vx-tabs{
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--mock-hairline);
+  font-family: var(--f-sans);
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--mock-ink-2);
+}
+.vx-tabs span{ padding: 6px 12px; border-radius: var(--r-pill); }
+.vx-tabs .is-on{ color: var(--mock-ink-0); background: color-mix(in srgb, var(--mock-ink-0) 8%, transparent); }
+.vx-pt{
+  width: calc(100% - 40px);
+  margin: 8px 20px 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-family: var(--f-sans);
+  font-size: 14px;
+  color: var(--mock-ink-1);
+}
+.vx-pt thead th{
+  height: 40px;
+  padding: 0 12px 8px 0;
+  vertical-align: bottom;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 16px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--mock-ink-2);
+  border-bottom: 1px solid var(--mock-hairline-strong);
+}
+.vx-pt thead th:nth-child(2){ width: 108px; }
+.vx-pt thead th:nth-child(3){ width: 140px; }
+.vx-pt thead td.vx-pt-act{ width: 120px; border-bottom: 1px solid var(--mock-hairline-strong); }
+.vx-pt tbody th, .vx-pt tbody td{
+  height: 48px;
+  padding: 6px 12px 6px 0;
+  vertical-align: middle;
+  text-align: left;
+  border-bottom: 1px solid var(--mock-hairline);
+}
+.vx-pt tbody th{ font-weight: 600; line-height: 18px; color: var(--mock-ink-0); text-wrap: balance; }
+.vx-pt tbody td{ font-family: var(--f-mono); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vx-pt .vx-pt-act{ padding-right: 0; text-align: right; }
+.vx-pt td.vx-pt-act{ font-family: var(--f-sans); font-size: 13px; font-weight: 600; color: var(--mock-ink-1); }
+.vx-pt td.vx-pt-act span + span{ margin-left: 16px; }
+.vx-vp{ display: inline-flex; gap: 3px; margin-right: 6px; vertical-align: -2px; }
+.vx-vp i, .vx-tick{ display: block; width: 3px; height: 14px; border-radius: 2px; background: var(--mock-them); }
+.vx-vp i.is-none{ background: linear-gradient(var(--mock-ink-2) 0 5px, transparent 5px 9px, var(--mock-ink-2) 9px 14px); }   /* two dashes, as the app: three read as a menu icon */
+.vx-pt-foot{ margin: 16px 20px 0; }
+.vx-pt-foot .vx-btn{ color: var(--mock-ink-1); }
+
+/* Where a voiceprint goes */
+.vx-where{ width: 100%; border-collapse: collapse; }
+.vx-where caption{
+  caption-side: top;
+  text-align: left;
+  padding-bottom: 12px;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.vx-where th, .vx-where td{ padding: 12px 0 11px; vertical-align: top; text-align: left; border-top: 1px solid var(--hairline-strong); }
+.vx-where tr:last-child th, .vx-where tr:last-child td{ border-bottom: 1px solid var(--hairline-strong); }
+.vx-where th{
+  position: relative;
+  width: 40%;
+  padding-left: 19px;
+  padding-right: 16px;
+  font-family: var(--f-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+  color: var(--ink-0);
+}
+.vx-where td{ font-size: 17px; line-height: 24px; color: var(--ink-1); }
+.vx-where td strong{ font-weight: 700; color: var(--ink-0); }
+.vx-where .vx-tick{ position: absolute; left: 0; top: 17px; background: var(--them); }
+.vx-where .vx-tick.is-none{ background: linear-gradient(var(--ink-2) 0 5px, transparent 5px 9px, var(--ink-2) 9px 14px); }
+.vx-more{ margin-top: 16px; font-family: var(--f-sans); font-size: 15px; font-weight: 600; }
+.vx .vx-more a:not(.btn){ display: inline-block; line-height: 24px; color: var(--vx-accent-ink); }
+.vx .vx-more a:not(.btn):hover{ color: var(--ink-0); }
+
+/* ---- the app's narrow fold: label above the run, time beside the words ---- */
+@container vxm (max-width: 700px){
+  .vx-app{
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "side" "tx" "dock";
+    row-gap: 20px;
+    padding: 20px 18px;
+  }
+  .vx-side{ padding: 0 0 16px; border-left: 0; border-bottom: 1px solid var(--mock-hairline); }
+}
+@container vxm (max-width: 520px){
+  .vx-dock{ grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .vx-dock-l{ flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 8px; }
+}
+@container vxt (max-width: 519px){
+  .vx-run{
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 8px;
+    align-items: start;
+    padding-left: 23px;
+  }
+  .vx-run::before{ left: 6px; top: 4px; }
+  .vx-bead{ left: 0; top: 5px; }
+  .vx-who{ grid-column: 1 / -1; grid-row: 1; justify-self: start; padding-right: 0; line-height: 24px; height: 24px; }
+  .vx-was, .vx-is{ justify-self: start; }
+  /* Outline 12 px right of the triangle's corner (the mark sits at 1 to 14 px of the 15 px hole). */
+  .vx-is.is-open{ margin: 0 0 0 3px; padding: 4px 6px 4px 4px; line-height: 16px; }
+  .vx-at{ grid-row: 2; grid-column: 1; line-height: 26px; }
+  .vx-said{ grid-row: 2; grid-column: 2; padding-left: 0; font-size: 16px; line-height: 26px; }
+}
+@container vxp (max-width: 520px){
+  .vx-pt{ width: calc(100% - 32px); margin: 8px 16px 0; }
+  .vx-pt thead th:nth-child(2){ width: 92px; }
+  .vx-pt thead th:nth-child(3){ width: 96px; }
+  .vx-pt .vx-pt-act{ display: none; }
+  .vx-pt-foot{ margin: 16px 16px 0; }
+}
+
+@media (max-width: 900px){
+  .vx-key{ grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 40px; }
+  .vx-key-i{ padding: 16px 0; }
+  .vx-key dd{ max-width: 60ch; }
+  .vx-row{ grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 64px; }
+  .vx-row > .vx-text, .vx-row > :last-child{ grid-column: auto; }
+  .vx-row-privacy{ margin-top: 48px; padding-top: 48px; }
+}
+@media (max-width: 480px){
+  .vx-head{ margin-bottom: 32px; }
+  .vx-head .sec-lead{ font-size: 17px; }
+  .vx-where th{ width: 44%; }
+  .vx-where td{ font-size: 16px; }
+  /* The People frame drops its actions below 520 px; under 480 px each name carries them on a line. */
+  .vx-pt tbody th, .vx-pt tbody td{ height: 64px; }
+  .vx-pt tbody th::after{
+    content: "Rename · Forget";
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 600;
+    color: var(--mock-ink-1);
+  }
+}
+
+/* ---- the handover: per line, scroll-linked, done 30 % of the way up the screen ---- */
+/* No view timelines, or reduced motion: the finished state shows. */
+@media (prefers-reduced-motion: no-preference){
+  @supports (animation-timeline: view()){
+    .vx-run{ view-timeline: --vx-line block; }
+    .vx-was, .vx-is:not(.is-you), .vx-bead, .vx-bead::before{
+      animation-duration: 1ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --vx-line;
+      animation-range: entry 0% cover 30%;
+    }
+    .vx-was{ animation-name: vx-was; }
+    .vx-is:not(.is-you){ animation-name: vx-is; }
+    .vx-bead{ animation-name: vx-hole; }
+    .vx-bead::before{ animation-name: vx-mark; }
+  }
+}
+@keyframes vx-was{
+  0%, 20%{ opacity: 1; visibility: visible; transform: none; }
+  45%, 100%{ opacity: 0; visibility: hidden; transform: translateY(-6px); }
+}
+@keyframes vx-is{
+  0%, 50%{ opacity: 0; transform: translateY(6px); }
+  85%, 100%{ opacity: 1; transform: none; }
+}
+@keyframes vx-hole{
+  0%, 45%{ background-color: transparent; }
+  60%, 100%{ background-color: var(--mock-bg); }
+}
+@keyframes vx-mark{
+  0%, 50%{ transform: scale(0); }
+  85%, 100%{ transform: scale(1); }
+}
