@@ -2,7 +2,7 @@
 $ErrorActionPreference = "Stop"
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$version = "v2.1.1"
+$version = "v2.1.2"
 $asset = "midmeeting-bridge-windows-x86_64.exe"
 $url = "https://github.com/matpb/midmeeting-web/releases/download/$version/$asset"
 
