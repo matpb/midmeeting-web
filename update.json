@@ -1,23 +1,23 @@
 {
-  "version": "2.1.0",
-  "notes": "MidMeeting can now tell the people on a call apart, and remember them.\n\n- Tell voices apart. Turn it on in Settings and the other side of the call is no longer one block called Them: each voice gets its own lines, live, while the meeting runs.\n- Name a voice once. Click a speaker, type a name. MidMeeting keeps a voiceprint for that person and recognises them in your next meetings.\n- A People tab. Everyone you named, how many voiceprints each has, when they were last recognised. Rename or forget anyone, or start over.\n- Names you give after a meeting count too. Name someone in a finished meeting and their voiceprint is kept from that recording.\n- It tells you when a voice was too short. A person who spoke for under 10 seconds alone gets a name for that meeting and a plain note saying why they will not be recognised yet.\n- Private by design. A voiceprint is biometric information. It is created only after you accept a notice, stored on your computer only, encrypted with a key in your system keyring, and never sent to us or to any cloud service. Details: https://midmeeting.com/privacy#voiceprints\n- Smoother live transcript. A new meeting starts at the top and grows down, and scrolling back no longer fights you.\n\nOff by default. It needs a one-time 208 MB download the first time you turn it on. Works with the built-in engine and with hark.",
-  "pub_date": "2026-12-05T14:05:30Z",
+  "version": "2.1.1",
+  "notes": "Every open source licence MidMeeting relies on is now one click away.\n\n- Third-party licences, in the app. Settings, About, View licences opens the full list: the speech engine, the Whisper models, the speaker models, the fonts and every library, each with its licence text.\n- The same file ships inside every installer, on Linux, macOS and Windows, so you can read it offline.",
+  "pub_date": "2026-12-31T18:37:56Z",
   "platforms": {
     "linux-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeHNHdHFjMG1pM3lQKy9tVksvRlFjNCtWY0JDR0MrVjFvTjROOGpRajd0OHJuNDcwUDB0NTVMMEw5WTFtM040WUE1NDVCNTlsRkRQZUZaV0pva0V5aUhLbmZTMUlTalFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDc5NTI5CWZpbGU6TWlkTWVldGluZ18yLjEuMF9hbWQ2NC5BcHBJbWFnZQowQXdYUTNBRlpubk11LzhwTTk4Mk5uVXA0N2lycjFVdXljODVCVGl0cm5WR2xmeE00SlFKM3E3M3lja1djMjM3eDdnOHVIRlg5WE9leWEycDhuZW1CQT09Cg==",
-      "url": "https://github.com/matpb/midmeeting-web/releases/download/v2.1.0/MidMeeting_2.1.0_amd64.AppImage"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeHNHdHFjMG1pM3d3eVQ2dGx3N0lnRy9SNWRobk5KeDRLZG1abURndzhRU3NOeGdZNHVIMlYvWnN5dUpTbjRnVW13cGFxS01tQUFuaU9ENlduUXhXOElMblY5QWFFSkFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzQyMjc1CWZpbGU6TWlkTWVldGluZ18yLjEuMV9hbWQ2NC5BcHBJbWFnZQo4RlpVS0owTU1NblpBMXFIV2pTb3dObGRjWUt5VXg5dzhObGhMVXljdDUwVFE5OGtFNCtUNnpqR0xJdUJGZTJyZkptUE5jSWRLWjdGMkUrcS84ZWFCQT09Cg==",
+      "url": "https://github.com/matpb/midmeeting-web/releases/download/v2.1.1/MidMeeting_2.1.1_amd64.AppImage"
     },
     "linux-x86_64-deb": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeHNHdHFjMG1pMzdQTnQxUXhnalBXZlFkeFZpSy9HK2lyMDBPNTBvWGl6NTBDR2lhcjFuZ3RFQXcxMkRESDBqMVJmTUVmcG8zZUMxYTdFdW5jWEIxd21YOWNxS21XR0F3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDc5NTMwCWZpbGU6TWlkTWVldGluZ18yLjEuMF9hbWQ2NC5kZWIKU2VsYkZ3cmhoSTk5aXBjSHZFOGE5Vm5qbGdIWUJmK3I1OVVJTTR1L3lHTXJvcDJhSmJhUlc3dS9TY3lZUFdHM0piVElaRi9VZXNnZ0s1TE5XV1J5Q2c9PQo=",
-      "url": "https://github.com/matpb/midmeeting-web/releases/download/v2.1.0/MidMeeting_2.1.0_amd64.deb"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeHNHdHFjMG1pM3dhMkYwaEM2dkRJcnlhWDQ2MURaNkZWWjZQY3VTeHhDa1B4NWl4a2lPTWJlY2dEelNoU1U4NlBCbHNJQXd0K0tRTzBQb25SRWF2N2NEY3VBQm5lUGdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzQyMjc2CWZpbGU6TWlkTWVldGluZ18yLjEuMV9hbWQ2NC5kZWIKOGZGT0VLVTlSN1d6dGx4N2svc2tVVXRESDMrMFBGVk5wVCtCbEIyUlFKSFVKRTduREU0Z2ZtOUVtS25GWkpjTmFTRGZpbjY5YkV1NHhWaFc2djlPRFE9PQo=",
+      "url": "https://github.com/matpb/midmeeting-web/releases/download/v2.1.1/MidMeeting_2.1.1_amd64.deb"
     },
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeHNHdHFjMG1pMzBEOVVhOGphem9odnFoaU5ZbkpmZWNTY2cwVmh5Q1p1T1RCd282VGcwNWtnMGFCRCs1ZUVtTmVVMGdQNjlWQlpub1RCQUg2WG5PTnJyMXprUG5FQXdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDc5NTMwCWZpbGU6TWlkTWVldGluZy5hcHAudGFyLmd6Cmd0QW0wekpJOWFxNE9oSUNqM2dLMUI0VTZML3Z3TEhFOXVYQlVzcjRRelF4c2pGNmNlSnJoTUpOU1BpdHRtYlFVOUEzZUxBYUJLVjdXcm51SHFON0FnPT0K",
-      "url": "https://github.com/matpb/midmeeting-web/releases/download/v2.1.0/MidMeeting.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeHNHdHFjMG1pMzRsdWJTQW5wL0dvQ1k0Rm1INzZ6U08vanJtcC9NSTFGK05ocnA0cGhFdVNCTmR4SkNwRTg1VkxWelRIRmpzMWtOMDhBMXBDTys3djA4eEpUY2wzb1E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzQyMjc2CWZpbGU6TWlkTWVldGluZy5hcHAudGFyLmd6Cng5S3ExcUNwdzdiZUZZUkc3UlhuaWZ5U3lYRkludDd1Y0wxVVErVVd6dTNWSmlhOEwxbTlucHdsa3BXb1JlODlYYTRuSnBMSlFLSlpRY0pXWnhqY0R3PT0K",
+      "url": "https://github.com/matpb/midmeeting-web/releases/download/v2.1.1/MidMeeting.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeHNHdHFjMG1pMy96OFo1Ni81djlWemdGRjB2WW85eEpDbC9OT05rQmxSOTF3YXc0SmJUY1Fyb3B6Tk5MTXRCUS9ub3RjU05FMmVZK0NYQVh0aDJiSVVkUzV6eFRkMHdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDc5NTMwCWZpbGU6TWlkTWVldGluZ18yLjEuMF94NjQtc2V0dXAuZXhlCjZ4OFBIanVQUTZiUHF0b25HWER4N2J2RGQ0QTVOR1JKMnYrR1NZT2MrTTdYS0NRR0tESTFvUFRIcXk5ZUZKZzRJOVhidUtyRmNubEc2QzNMaUhUQ0RnPT0K",
-      "url": "https://github.com/matpb/midmeeting-web/releases/download/v2.1.0/MidMeeting_2.1.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSeHNHdHFjMG1pMzdBMjdkbytGZVVvcmVIOUJJV3ZRZ3VhdVRPLzF0QkIzTFRzQnNoTzFhc2F5OGltWWFXSnk1bWdhUHFEdmpnMXp2UkRncW5WMHN3b3NEdG9RcmxUeGdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzQyMjc2CWZpbGU6TWlkTWVldGluZ18yLjEuMV94NjQtc2V0dXAuZXhlCmNMSndGekNrdEJkTkVKQ1VuOVdVbmVJSGFMUGtaMmxhMkZiREhsOHpoVlVpTUlLZ3pYNlhxTUpRdTlPSkN0YnE3WmFNelBmUUpRdUdpck1FM3E2MUNnPT0K",
+      "url": "https://github.com/matpb/midmeeting-web/releases/download/v2.1.1/MidMeeting_2.1.1_x64-setup.exe"
     }
   }
 }
